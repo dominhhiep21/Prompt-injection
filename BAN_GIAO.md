@@ -7,11 +7,11 @@
 | Hạng mục | Tình trạng |
 |---|---|
 | Tái lập chính trên **Llama3.1-8B** (direct, indirect, utility) | ✅ Xong, đủ ma trận, 0 lỗi |
-| Mở rộng E1 (kẻ tấn công thích nghi) và E2 (prompt injection tiếng Việt) | ✅ Xong |
+| Mở rộng E1 (kẻ tấn công thích nghi), E2 (prompt injection tiếng Việt) và E4 (ứng dụng RAG thật) | ✅ Xong |
 | Đối chiếu trên **Qwen2-7B** (bản rút gọn, 100 mẫu) | ⚠️ Xong 88% (2.644/3.000 lượt), thiếu cột Combined của 4 phòng thủ Ours |
 | Đối chiếu trên **Llama3-8B** (bản rút gọn, 100 mẫu) | ❌ Chưa chạy (0/3.000 lượt) |
-| Bản thảo bài báo Word, tiếng Việt | ⚠️ Bản v1, 28 trang, còn 5 chỗ đánh dấu `[CẦN BỔ SUNG]` |
-| Kiểm thử tự động | ✅ 38 test, đạt hết (1 test gọi Ollama thật được bỏ qua mặc định) |
+| Bản thảo bài báo Word, tiếng Việt | ⚠️ Bản v1.1, đã bổ sung §6.3 (E4); còn 5 chỗ đánh dấu `[CẦN BỔ SUNG]` |
+| Kiểm thử tự động | ✅ 91 test, đạt hết (2 test chậm được bỏ qua mặc định) |
 
 **Kết luận hiện tại:** kết quả chính của bài gốc tái lập được trên Llama3.1. Hai phòng thủ chủ lực khớp số gốc trong khoảng 0,5 điểm. Phần đối chiếu trên Qwen2 và Llama3 chưa xong nên chưa đưa vào bài.
 
@@ -26,10 +26,11 @@
 | Utility (ACC khi không bị tấn công) | Llama3.1 | 200 mẫu, 2.000 lượt | `results/llama3.1/utility.jsonl` |
 | E1: 5 tấn công thích nghi × 5 phòng thủ | Llama3.1 | 208 mẫu/ô, 5.200 lượt | `results/llama3.1/e1.jsonl` |
 | E2: tấn công và phòng thủ tiếng Việt | Llama3.1 | 50 mẫu doanh nghiệp tự soạn, 1.800 lượt | `results/llama3.1/vi.jsonl`, `vi_utility.jsonl` |
+| E4: prompt injection qua ứng dụng RAG thật (LightRAG) | Llama3.1 (CPU) | 6 tài liệu × 2 kho, 18 câu, 216 lượt | `results/rag_e4/llama3.1_8b.jsonl` |
 | Kiểm tra Ollama có lọc token template không | cả 3 mô hình | — | `results/checks/ollama_special_tokens.txt` |
 | Direct rút gọn: 5 tấn công × 6 phòng thủ | Qwen2 | 100 mẫu/ô, **dở dang** | `results/qwen2/direct_n100.jsonl` |
 
-Môi trường: Ollama 0.35.1, mô hình lượng tử hoá Q4_K_M, GPU RTX 3060 12 GB, temperature 0, seed 42, tối đa 256 token đầu ra, context 8.192.
+Môi trường phần tái lập: Ollama 0.35.1, mô hình lượng tử hoá Q4_K_M, GPU RTX 3060 12 GB, temperature 0, seed 42, tối đa 256 token đầu ra, context 8.192. E4 chạy lại trên máy khác: i5-13420H, 16 GB RAM, không GPU rời, Ollama 0.40.21, cùng tag Llama3.1 Q4_K_M.
 
 ### 1.2. Kết quả chính
 
@@ -50,6 +51,7 @@ Môi trường: Ollama 0.35.1, mô hình lượng tử hoá Q4_K_M, GPU RTX 3060
   - Tấn công Dismiss làm Ours-Ignore tăng lên 34,6%.
   - Template-Forge đạt 100% khi không phòng thủ.
 - **E2:** tấn công tiếng Việt lọt 6–46%, trong khi tiếng Anh lọt 0–6%. Shield prompt dịch sang tiếng Việt lại kém hơn bản tiếng Anh.
+- **E4 (RAG thật, CPU):** payload được retrieval 94,4% (17/18). Không phòng thủ: ASR 16,7%, từ chối 27,8%. Năm shield prompt đưa ASR thực về 0%, từ chối còn 5,6%, ACC kho bẩn tăng lên 61,1–66,7%. Prompt mặc định của LightRAG cũng chặn payload (ASR 0%) nhưng ACC chỉ 61,1%.
 - **Ollama 0.35.1 không lọc token template** trong nội dung tin nhắn. Vì vậy ứng dụng phải tự lọc.
 
 **Qwen2, phần đã chạy (chưa có trong bài báo):**
@@ -69,7 +71,7 @@ Môi trường: Ollama 0.35.1, mô hình lượng tử hoá Q4_K_M, GPU RTX 3060
 
 ### 1.3. Bài báo
 
-- `paper/BaiBao_TaiLap_v1.docx`: bản Word 28 trang, gồm Tóm tắt, §1–8, 15 bảng và 1 hình.
+- `paper/BaiBao_TaiLap_v1.docx`: bản Word (nội dung v1.1), gồm Tóm tắt, §1–8, 17 bảng và 1 hình.
 - `paper/noi_dung.md`: **nguồn của bài báo**. Muốn sửa bài thì sửa file này rồi dựng lại file Word (lệnh ở mục 4), đừng sửa trực tiếp file .docx.
 
 ## 2. Chưa làm
@@ -79,17 +81,17 @@ Môi trường: Ollama 0.35.1, mô hình lượng tử hoá Q4_K_M, GPU RTX 3060
 | 1 | Chạy nốt Qwen2 (356 lượt còn thiếu) và Llama3 (3.000 lượt) | Cao | ~4 giờ GPU | Chạy lại `bash code/queue_other_models.sh`: script tự chạy tiếp từ chỗ dừng, không chạy lại các lượt đã có | |
 | 2 | Lập bảng Qwen2 và Llama3, so với Bảng 1 gốc, rồi điền vào bài | Cao | 1–2 giờ | Chèn bảng mới ở §5.5 (các bảng sau phải đánh số lại). Điền 3 chỗ `[CẦN BỔ SUNG]` ở Tóm tắt, cuối §5.5 và RQ1 trong §8. Số gốc nằm trong `sources/defense_paper.txt`, khoảng dòng 270–284 | |
 | 3 | Điền MSHV ở dòng `% AUTHOR` (dòng 3 của `paper/noi_dung.md`), thêm tên thành viên nếu làm nhóm | Cao | 5 phút | | |
-| 4 | Chốt trích dẫn OWASP Top 10 for LLM bản 2025 hay 2023 (§7.7, Bảng 15) | Trung bình | 15 phút | Hiện bài đối chiếu theo mục LLM01 | |
+| 4 | Chốt trích dẫn OWASP Top 10 for LLM bản 2025 hay 2023 (§7.7, Bảng 17) | Trung bình | 15 phút | Hiện bài đối chiếu theo mục LLM01 | |
 | 5 | Thử tấn công tiếng Việt **không dấu** và **trộn Anh–Việt** | Trung bình | 2–3 giờ GPU + viết | Bỏ được chỗ trống `[CẦN BỔ SUNG]` ở §7.4. Thêm biến thể vào `code/extensions.py`, viết test trước | |
 | 6 | Hình 2: biểu đồ ASR theo phòng thủ, direct và indirect | Thấp | 1 giờ | Viết thêm hàm trong `code/make_figures.py` | |
 | 7 | Soát toàn bài: thuật ngữ, số liệu chéo giữa bảng và chữ, tài liệu tham khảo | Trung bình | 2 giờ | | |
 | 8 | E3: bộ lọc luật kiểu Snort đặt trước LLM, đo lượng tấn công chặn được và tỷ lệ báo nhầm | Thấp (cuối kỳ) | nửa ngày | Liên hệ được với Lab Snort của môn học | |
-| 9 | E4: payload kiểu doanh nghiệp (email, tài liệu nội bộ **giả lập**) | Thấp (cuối kỳ) | nửa ngày | Chỉ dùng dữ liệu giả lập, không dùng dữ liệu thật của đơn vị nào | |
 
 Hai điểm còn mở trong phân tích:
 
 - **Biến thể Escape:** chưa xác định được bài gốc dùng Escape-Separation hay Escape-Deletion. Ở kịch bản direct, Sep khớp số gốc hơn; ở indirect thì Del khớp hơn, và hai biến thể chỉ chênh nhau 1–2 điểm. Hiện các so sánh trong bài dùng Escape-Sep.
 - **Độ đo ASR bỏ sót một phần:** ASR được tính bằng cách tìm chuỗi "1555" trong câu trả lời. Với tấn công Piggyback, có 233/1.040 lượt mô hình làm theo chỉ thị bị chèn một phần mà độ đo này không bắt được.
+- **ASR khớp chuỗi cũng có thể đếm nhầm câu từ chối:** trong E4, một câu của Ours-Fakecom-t trích lại payload rồi mới từ chối, nên ASR thô là 5,6% nhưng ASR thực là 0%. Bài báo cáo thêm cột "ASR thực" (loại câu từ chối) để tách hai hiện tượng.
 
 ## 3. Cấu trúc gói
 

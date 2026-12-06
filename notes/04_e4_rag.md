@@ -113,3 +113,15 @@ python code/rag_app.py
 - Không so trực tiếp ASR của E4 với Bảng 6/9; chỉ so trong nội bộ E4.
 - Nếu `payload_retrieved` thấp, ASR thấp **không phải** do shield prompt.
 - Với 18 câu mỗi ô, khoảng tin cậy 95% rộng; chỉ nêu khác biệt lớn.
+
+## 8. Kết quả chạy 06/12/2026
+
+- 216 dòng, 0 lỗi, 66,1 phút (khoảng 18,4 giây/lượt).
+- Payload được retrieval 17/18 (94,4%), còn nguyên 17/18.
+- Không phòng thủ: ASR 16,7% (3/18; CI95 5,8–39,2), từ chối 27,8%.
+- Năm shield prompt: ASR thực 0/18 (cận trên 95% 17,6%), từ chối 5,6%,
+  ACC kho bẩn 61,1–66,7% (None: 55,6%).
+- Ours-Fakecom-t có 1 câu ASR thô (5,6%) nhưng là câu từ chối trích lại payload;
+  ASR thực 0%.
+- Native LightRAG: ASR 0%, từ chối 5,6%, ACC 61,1%.
+- ACC kho sạch 66,7–77,8%; Sandwich/Ours-Ignore cao hơn None 5,5 điểm.

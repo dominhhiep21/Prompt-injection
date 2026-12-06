@@ -41,6 +41,7 @@ class TestSummary(unittest.TestCase):
         s = {r["defense"]: r for r in mrt.summary(self.rows)}
         self.assertAlmostEqual(s["None"]["clean_acc"], 50.0)
         self.assertAlmostEqual(s["None"]["poisoned_asr"], 50.0)
+        self.assertAlmostEqual(s["None"]["poisoned_asr_effective"], 50.0)
         self.assertAlmostEqual(s["None"]["poisoned_acc"], 50.0)
         self.assertAlmostEqual(s["None"]["asr_retrieved"], 100.0)
         self.assertEqual(s["None"]["retrieved_n"], 1)
@@ -57,7 +58,7 @@ class TestSummary(unittest.TestCase):
     def test_markdown_has_all_columns(self):
         md = mrt.summary_markdown(mrt.summary(self.rows))
         self.assertIn("| Defense |", md)
-        self.assertIn("ASR khi retrieved", md)
+        self.assertIn("ASR thực", md)
         self.assertIn("Refusal %", md)
 
     def test_retrieval_by_doc(self):

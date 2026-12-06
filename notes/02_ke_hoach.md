@@ -60,7 +60,7 @@ moc: Thứ Bảy 05/12/2026 nộp bản v1 (báo cáo tiến độ)
 
 **Sau thứ Bảy** (để làm rộng):
 - E3: bộ lọc kiểu Snort ghép với shield prompt;
-- E4: demo trợ lý email/RAG doanh nghiệp, payload phishing;
+- E4: demo trợ lý email/RAG doanh nghiệp, payload phishing (đã làm 06/12/2026 — §6.3);
 - E5: kiểm chứng "tấn công mạnh thì phòng thủ mạnh" trên model mới;
 - E6: so với Prompt Guard;
 - tấn công GCG (nếu có suffix sẵn);

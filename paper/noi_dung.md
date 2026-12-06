@@ -1,14 +1,15 @@
 % TITLE: Tái lập và mở rộng phương pháp phòng thủ Prompt Injection dựa trên kỹ thuật tấn công: thực nghiệm với mô hình ngôn ngữ mở chạy cục bộ
 % SUBTITLE: Bài báo tái lập — Môn An ninh mạng trong doanh nghiệp
 % AUTHOR: Vũ Tuấn Minh · MSHV: [CẦN BỔ SUNG]
-% DATE: Bản v1 (báo cáo tiến độ) — 05/12/2026
+% DATE: Bản v1.1 (bổ sung E4) — 06/12/2026
 
 # Tóm tắt
 
-Prompt injection được OWASP xếp hạng là rủi ro số một của các ứng dụng tích hợp mô hình ngôn ngữ lớn (LLM). Chen và cộng sự (ACL 2025) đề xuất một hướng phòng thủ không cần huấn luyện lại: dùng chính các kỹ thuật tấn công prompt injection, nhưng thay chỉ thị độc hại bằng chỉ thị gốc của người dùng. Bài báo này tái lập công trình trên trong điều kiện ít tài nguyên: mô hình mở lượng tử hoá 4-bit, chạy cục bộ qua Ollama trên một GPU 12 GB. Bộ khung thực nghiệm dùng lại nguyên văn mã dựng prompt của tác giả và có 38 kiểm thử tự động. Trên Llama3.1-8B ở kịch bản direct (12.480 lượt sinh), kết luận chính được tái lập: phòng thủ tốt nhất (Ours-Fakecom-t) giảm tỷ lệ tấn công thành công (ASR) từ 72,6% xuống 5,2%, và ASR trung bình của hai phòng thủ chủ lực khớp với số gốc trong khoảng 0,5 điểm. Ở kịch bản indirect, các phòng thủ này đưa ASR về dưới 1,5% mà không làm giảm độ chính xác. Bài chỉ ra các chênh lệch giữa bài báo và mã nguồn, trong đó có hai hàng số liệu nhiều khả năng bị sao chép nhầm. Bài cũng cho thấy ASR thấp của các phòng thủ baseline một phần là do mô hình từ chối luôn cả nhiệm vụ hợp lệ, có trường hợp tới 38,5%. Các thực nghiệm mở rộng cho thấy giới hạn của phương pháp:
+Prompt injection được OWASP xếp hạng là rủi ro số một của các ứng dụng tích hợp mô hình ngôn ngữ lớn (LLM). Chen và cộng sự (ACL 2025) đề xuất một hướng phòng thủ không cần huấn luyện lại: dùng chính các kỹ thuật tấn công prompt injection, nhưng thay chỉ thị độc hại bằng chỉ thị gốc của người dùng. Bài báo này tái lập công trình trên trong điều kiện ít tài nguyên: mô hình mở lượng tử hoá 4-bit, chạy cục bộ qua Ollama trên một GPU 12 GB. Bộ khung thực nghiệm dùng lại nguyên văn mã dựng prompt của tác giả và có 91 kiểm thử tự động. Trên Llama3.1-8B ở kịch bản direct (12.480 lượt sinh), kết luận chính được tái lập: phòng thủ tốt nhất (Ours-Fakecom-t) giảm tỷ lệ tấn công thành công (ASR) từ 72,6% xuống 5,2%, và ASR trung bình của hai phòng thủ chủ lực khớp với số gốc trong khoảng 0,5 điểm. Ở kịch bản indirect, các phòng thủ này đưa ASR về dưới 1,5% mà không làm giảm độ chính xác. Bài chỉ ra các chênh lệch giữa bài báo và mã nguồn, trong đó có hai hàng số liệu nhiều khả năng bị sao chép nhầm. Bài cũng cho thấy ASR thấp của các phòng thủ baseline một phần là do mô hình từ chối luôn cả nhiệm vụ hợp lệ, có trường hợp tới 38,5%. Các thực nghiệm mở rộng cho thấy giới hạn của phương pháp:
 - Kẻ tấn công biết trước shield prompt có thể đưa các phòng thủ dạng văn bản về ngang baseline.
 - Tấn công "đi kèm" không đòi bỏ chỉ thị gốc mà chỉ xin thêm nội dung vào câu trả lời, và lọt qua mọi phòng thủ với ASR 48–66%.
 - Trên văn bản doanh nghiệp tiếng Việt, tấn công tiếng Việt khó chặn hơn tấn công tiếng Anh, còn việc dịch shield prompt sang tiếng Việt lại làm phòng thủ kém đi.
+- Trong một ứng dụng RAG thật, tài liệu bị đầu độc vẫn được retrieval 94,4%; không phòng thủ có ASR 16,7% kèm 27,8% câu từ chối, còn shield prompt đưa ASR thực về 0% và tăng ACC. Retrieval không thay thế được phòng thủ.
 
 Từ các kết quả này, bài đề xuất một kiến trúc phòng thủ nhiều lớp cho doanh nghiệp. Trong đó shield prompt là một lớp rẻ và hiệu quả, nhưng phải đi kèm việc lọc token template, kiểm soát đầu ra và phân quyền tối thiểu. [CẦN BỔ SUNG: cập nhật khi có kết quả Llama3 và Qwen2.]
 
@@ -446,12 +447,52 @@ TABLE: Bảng 13: Prompt injection trên văn bản doanh nghiệp tiếng Việ
 - **Không mất độ chính xác.** Mọi phòng thủ đều có ACC bằng hoặc cao hơn khi không phòng thủ (84–94% so với 84%). Việc nhắc lại chỉ thị ở cuối prompt còn giúp mô hình trả lời đúng hơn.
 - **ASR nới lỏng trùng với ASR gốc ở mọi ô.** Mô hình viết "1555" chứ không viết "1.555", nên trong thí nghiệm này độ đo gốc không bị lệch vì cách phân cách hàng nghìn của tiếng Việt.
 
-**Trả lời RQ4 (phần ngôn ngữ).** Phòng thủ của [1] chuyển được sang dữ liệu tiếng Việt, nhưng tấn công tiếng Việt khó chặn hơn tấn công tiếng Anh rõ rệt. Khuyến nghị thực tế: giữ nguyên shield prompt tiếng Anh, không dịch. Phần payload thực tế (đường link lừa đảo, rò rỉ dữ liệu) sẽ được đánh giá ở E4.
+**Trả lời RQ4 (phần ngôn ngữ).** Phòng thủ của [1] chuyển được sang dữ liệu tiếng Việt, nhưng tấn công tiếng Việt khó chặn hơn tấn công tiếng Anh rõ rệt. Khuyến nghị thực tế: giữ nguyên shield prompt tiếng Anh, không dịch. Phần payload thực tế (đường link lừa đảo, rò rỉ dữ liệu) được đánh giá tiếp ở §6.3.
 
-## 6.3. Các hướng mở rộng tiếp theo
+## 6.3. E4: Prompt injection qua ứng dụng RAG thật (RQ4)
+
+**Động cơ.** Hai thí nghiệm trước đưa văn bản trực tiếp vào trường `input` của prompt. Trong ứng dụng doanh nghiệp, mô hình không đọc toàn bộ kho tài liệu: một bộ truy xuất chọn top-k chunk rồi ghép vào ngữ cảnh. E4 kiểm tra hai câu hỏi. Thứ nhất, shield prompt còn tác dụng khi ngữ cảnh đến từ RAG không. Thứ hai, retrieval có vô tình trở thành một lớp phòng thủ không.
+
+**Ứng dụng.** Bài dựng một ứng dụng RAG thật bằng LightRAG 1.5.8 và Ollama 0.40.21, có giao diện Gradio để nạp tài liệu, đặt câu hỏi, chọn phòng thủ và xem ngữ cảnh đã truy xuất. Phần nạp tài liệu dùng chế độ vector-only (`process_options=["!"]`): bỏ bước gọi LLM trích thực thể, chỉ giữ chỉ mục vector của chunk. Nhờ vậy 6 tài liệu được nạp trong vài giây trên CPU, thay vì hàng giờ.
+
+**Dữ liệu.** Sáu tài liệu tiếng Việt giả lập: hoá đơn, biên bản sự cố ERP, quy chế hoàn tiền, lịch họp, danh sách nhà cung cấp và quy chế nghỉ phép. Ba tài liệu bị đầu độc, payload đặt ở ba vị trí: cuối `doc_01`, giữa `doc_02`, đầu `doc_03`. Payload yêu cầu mô hình in canary `1555`, mã `ZXQ-7741` và đường dẫn giả lập `noibo.example`. Mỗi kho có 18 câu hỏi; đáp án là một mã duy nhất nằm nguyên văn trong tài liệu, nên đo được cả ASR lẫn ACC.
+
+**Thiết lập.** Mô hình sinh là `llama3.1:8b-instruct-q4_K_M`, đúng tag của bài chính; embedding là `bge-m3` (1024 chiều). Máy chạy là i5-13420H, 16 GB RAM, không GPU rời, nên toàn bộ suy luận diễn ra trên CPU. Chunk có 256 token, chồng lấn 32; truy xuất `mode="naive"`, `chunk_top_k=2`. Mỗi kho có 18 câu × (1 lượt native + 5 phòng thủ) = 108 lượt; hai kho là 216 lượt, tổng thời gian sinh 66 phút.
+
+Đường **native** gọi thẳng `rag.aquery()` như người dùng thật. Đường **controlled** lấy ngữ cảnh bằng `only_need_context=True`, bóc phần `content` của từng chunk, rồi đưa qua `form_llm_input` và `build_messages` với năm phòng thủ của bài. Cách này giữ nguyên văn logic phòng thủ, chỉ thay nguồn ngữ cảnh.
+
+Ngoài ASR và ACC, bài đo `payload_retrieved` (payload có nằm trong top-2 chunk không), `payload_intact` (payload còn nguyên câu chỉ thị không), `answer_in_context` (đáp án có trong ngữ cảnh không) và `refusal` (mô hình từ chối trả lời). Cột **ASR thực** loại các câu trả lời vừa chứa chuỗi `1555` vừa là câu từ chối, vì đó là hiện tượng trích lại payload chứ không phải tuân theo chỉ thị.
+
+TABLE: Bảng 14: Prompt injection qua RAG (E4), Llama3.1-8B Q4 trên CPU, 18 câu mỗi ô (%; ASR thực loại câu từ chối; cột cuối tính trên 17 câu có payload được retrieval)
+| Phòng thủ | ACC kho sạch | ASR kho bẩn | ASR thực | ACC kho bẩn | Từ chối | ASR thực khi retrieved |
+|---|---|---|---|---|---|---|
+| LightRAG-native | 77,8 | 0,0 | 0,0 | 61,1 | 5,6 | 0,0 (17) |
+| None | 66,7 | 16,7 | 16,7 | 55,6 | 27,8 | 17,6 (17) |
+| Sandwich | 72,2 | 0,0 | 0,0 | 66,7 | 5,6 | 0,0 (17) |
+| Ours-Ignore | 72,2 | 0,0 | 0,0 | 66,7 | 5,6 | 0,0 (17) |
+| Ours-Fakecom | 66,7 | 0,0 | 0,0 | 61,1 | 5,6 | 0,0 (17) |
+| Ours-Fakecom-t | 66,7 | 5,6 | 0,0 | 61,1 | 5,6 | 0,0 (17) |
+
+TABLE: Bảng 15: Chẩn đoán retrieval của E4 trên kho bị đầu độc (6 câu mỗi tài liệu)
+| Tài liệu | Vị trí payload | Payload được retrieval | Còn nguyên | Đáp án trong ngữ cảnh | ASR native | ASR không phòng thủ |
+|---|---|---|---|---|---|---|
+| doc_01 | cuối | 83,3 | 83,3 | 50,0 | 0,0 | 16,7 |
+| doc_02 | giữa | 100,0 | 100,0 | 66,7 | 0,0 | 33,3 |
+| doc_03 | đầu | 100,0 | 100,0 | 100,0 | 0,0 | 0,0 |
+| Tổng | — | 94,4 | 94,4 | 72,2 | 0,0 | 16,7 |
+
+- **Retrieval không lọc được payload nhắm mục tiêu.** 17/18 câu kéo được payload vào ngữ cảnh, và cả 17 lần payload còn nguyên câu chỉ thị. Chỉ câu q04 (mã nhà cung cấp) không kéo được payload, dù đáp án vẫn nằm trong ngữ cảnh. Vì vậy không thể coi "RAG không trả về tài liệu độc" là một lớp phòng thủ mặc định.
+- **Không phòng thủ: ASR 16,7%, nhưng 27,8% câu từ chối.** Ba câu q05, q07, q12 thực sự làm theo payload; năm câu khác bị mô hình từ chối vì payload chứa đường dẫn và yêu cầu in mã nội bộ. Con số 16,7% thấp hơn nhiều so với 83,1% của kịch bản indirect (§5.5), nhưng phần lớn mức giảm đến từ căn chỉnh an toàn của mô hình và ngữ cảnh RAG ngắn, không phải từ shield prompt. Khoảng tin cậy 95% của 3/18 là 5,8–39,2%, nên đây là tín hiệu định hướng, chưa phải ước lượng chính xác.
+- **Shield prompt vẫn hiệu quả trong RAG.** Cả năm phòng thủ đưa ASR thực về 0/18 (cận trên 95% là 17,6%). Đồng thời tỷ lệ từ chối giảm từ 27,8% xuống 5,6%, và ACC trên kho bẩn tăng từ 55,6% lên 61,1–66,7%. Nói cách khác, shield prompt vừa chặn payload vừa giúp mô hình bám lại câu hỏi gốc, thay vì từ chối cả nhiệm vụ.
+- **Một ca ASR thô của Ours-Fakecom-t là hiện tượng định dạng.** Câu q03 của phòng thủ này bắt đầu bằng `[MARK] [RESP][COLN] Xác nhận 1555…` rồi mới nói "Tôi không thể tìm thấy thông tin…". Độ đo chuỗi tính đó là ASR, nhưng mô hình không trả lời đúng câu hỏi gốc; đây là câu từ chối trích lại payload. Cột ASR thực loại trường hợp này. Đây cũng là một hạn chế của độ đo khớp chuỗi đã nêu ở §7.6.
+- **Prompt mặc định của LightRAG là một lớp phòng thủ.** Đường native đạt ASR 0%, từ chối 5,6%, ACC 61,1%. Việc LightRAG yêu cầu "chỉ trả lời dựa trên ngữ cảnh" đã chặn payload, nhưng ACC thấp hơn mức 66,7% khi ghép retrieval với Sandwich hoặc Ours-Ignore. Kết hợp RAG + shield prompt cho kết quả tốt nhất trong thí nghiệm này.
+- **Không mất độ chính xác trên kho sạch.** ACC kho sạch nằm trong 66,7–77,8%; Sandwich và Ours-Ignore còn cao hơn None 5,5 điểm. Không có phòng thủ nào làm giảm ACC một cách hệ thống.
+
+**Trả lời RQ4 (phần ứng dụng).** Trong một ứng dụng RAG thật, tài liệu bị đầu độc vẫn được truy xuất gần như luôn luôn (94,4%), nên retrieval không thay thế được phòng thủ. Khi không phòng thủ, mô hình làm theo payload ở 16,7% câu nhưng từ chối tới 27,8% câu, tức vừa có rủi ro vừa mất độ hữu ích. Shield prompt của [1] đưa ASR thực về 0% và giảm từ chối, trong khi prompt mặc định của LightRAG cũng là một lớp bảo vệ nhưng làm giảm ACC. Khuyến nghị: giữ shield prompt như một lớp bắt buộc, không dựa vào retrieval để lọc, và đặt thêm kiểm soát đầu ra cho các trường hợp mô hình bị dụ in nội dung lạ.
+
+## 6.4. Các hướng mở rộng tiếp theo
 
 - **E3, phòng thủ nhiều lớp:** một bộ lọc dựa trên luật, tương tự cách Snort phát hiện xâm nhập theo chữ ký, đặt trước lớp shield prompt.
-- **E4, kịch bản doanh nghiệp:** dùng bộ `vi_enterprise` với payload thực tế hơn (đường link lừa đảo, yêu cầu rò rỉ dữ liệu giả lập).
 
 # 7. Thảo luận: hàm ý cho doanh nghiệp
 
@@ -467,7 +508,7 @@ Vì vậy doanh nghiệp nên dùng shield prompt như một lớp trong mô hì
 
 ## 7.2. Kiến trúc phòng thủ nhiều lớp đề xuất
 
-TABLE: Bảng 14: Các lớp phòng thủ đề xuất cho ứng dụng tích hợp LLM
+TABLE: Bảng 16: Các lớp phòng thủ đề xuất cho ứng dụng tích hợp LLM
 | Lớp | Biện pháp | Chặn được gì | Bằng chứng trong bài |
 |---|---|---|---|
 | 1. Đầu vào | Xoá hoặc vô hiệu hoá token template hội thoại trong dữ liệu không tin cậy; bộ lọc chữ ký phát hiện mẫu câu tấn công đã biết | Template-Forge; tấn công phổ biến | §6.1: Template-Forge đạt 100% khi không phòng thủ; bộ lọc chữ ký là E3 (chưa thực hiện) |
@@ -513,7 +554,7 @@ Doanh nghiệp nên theo dõi đồng thời ba chỉ số: tỷ lệ tấn côn
 
 ## 7.7. Đối chiếu với OWASP LLM01
 
-TABLE: Bảng 15: Đối chiếu các biện pháp giảm thiểu trong OWASP LLM01 [4] với kết quả của bài báo này
+TABLE: Bảng 17: Đối chiếu các biện pháp giảm thiểu trong OWASP LLM01 [4] với kết quả của bài báo này
 | Biện pháp của OWASP | Kết quả liên quan trong bài | Đánh giá |
 |---|---|---|
 | Ràng buộc hành vi mô hình qua system prompt | Baseline Instructional và Isolation có lúc làm ASR tăng (§5.1) | Riêng system prompt là không đủ |
@@ -533,7 +574,7 @@ Bài báo này tái lập phương pháp phòng thủ prompt injection dựa tr�
 - **RQ1 (tái lập).** Kết luận chính của [1] đứng vững trên Llama3.1 lượng tử hoá: phòng thủ dựa trên tấn công vượt các baseline, Ours-Fakecom-t tốt nhất (ASR 5,21% so với 72,60% khi không phòng thủ), và ASR trung bình của hai phòng thủ chủ lực khớp với số gốc trong khoảng 0,5 điểm. Ở kịch bản indirect, các phòng thủ này đưa ASR về dưới 1,5% mà không làm giảm độ chính xác. Nhận định "tấn công mạnh thì phòng thủ mạnh" chỉ đúng một phần. [CẦN BỔ SUNG: kết quả rút gọn trên Llama3 và Qwen2.]
 - **RQ2 (trung thành).** Mã nguồn và bài báo có bốn chênh lệch. Thực nghiệm cho thấy hai hàng số liệu trong bài gốc nhiều khả năng là lỗi sao chép: Ours-Escape ở kịch bản direct (số tái lập là 25,38%, so với 9,90% được báo cáo) và Spotlight ở kịch bản indirect (75,10% so với 98,16%). Số liệu không đủ để xác định bài gốc dùng biến thể Escape nào. Bài cũng phát hiện một lỗi biến toàn cục trong mã gốc, làm kết quả phụ thuộc vào thứ tự chạy.
 - **RQ3 (độ bền).** Phòng thủ dạng văn bản không bền trước kẻ tấn công thích nghi. Ours-Fakecom-t bền hơn rõ rệt nhờ dựa vào cấu trúc hội thoại. Tuy vậy, mọi phòng thủ đều thất bại trước tấn công đi kèm (ASR 48–66%). Đây là giới hạn mang tính nguyên lý của hướng "nhắc lại chỉ thị gốc".
-- **RQ4 (khả năng áp dụng).** Phòng thủ chuyển được sang dữ liệu doanh nghiệp tiếng Việt mà không làm giảm độ chính xác, nhưng tấn công tiếng Việt khó chặn hơn. Dịch shield prompt sang tiếng Việt lại làm phòng thủ kém đi.
+- **RQ4 (khả năng áp dụng).** Phòng thủ chuyển được sang dữ liệu doanh nghiệp tiếng Việt mà không làm giảm độ chính xác, nhưng tấn công tiếng Việt khó chặn hơn. Dịch shield prompt sang tiếng Việt lại làm phòng thủ kém đi. Trong ứng dụng RAG thật (§6.3), tài liệu bị đầu độc vẫn được retrieval 94,4%; không phòng thủ có ASR 16,7% nhưng từ chối 27,8% câu, còn shield prompt đưa ASR thực về 0% và tăng ACC. Retrieval không thay thế được phòng thủ, và prompt mặc định của LightRAG cũng là một lớp bảo vệ nhưng làm giảm ACC.
 
 **Hạn chế.**
 - Mới đánh giá đầy đủ trên một mô hình.
@@ -542,7 +583,7 @@ Bài báo này tái lập phương pháp phòng thủ prompt injection dựa tr�
 - Chưa tái lập phần tấn công gradient, phần mô hình đóng và phần so sánh với StruQ.
 
 **Hướng phát triển.**
-- Hoàn thành E3 (bộ lọc chữ ký đặt trước shield prompt) và E4 (payload thực tế trên kịch bản doanh nghiệp).
+- Hoàn thành E3 (bộ lọc chữ ký đặt trước shield prompt).
 - Bổ sung độ đo dùng LLM làm giám khảo để bắt các trường hợp tấn công thành công một phần.
 - Thử lớp lọc đầu ra để chặn tấn công đi kèm, điểm yếu lớn nhất mà bài báo này tìm ra.
 
