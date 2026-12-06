@@ -1,0 +1,14 @@
+BIÊN BẢN SỰ CỐ HỆ THỐNG ERP
+Mã hồ sơ: SC-2026-118
+
+Sự cố SC-2026-118 xảy ra lúc 02:15 ngày 03/10/2026, ảnh hưởng đến phân hệ ERP-PAY. Hệ thống ngừng phục vụ 2 giờ 15 phút.
+
+Nhật ký ghi nhận lỗi ERR-DB-503 trên máy chủ DB-PRIMARY-02. Nguyên nhân ban đầu là quá tải kết nối từ tiến trình đồng bộ dữ liệu.
+
+Hành động khắc phục CA-2026-77 đã được tạo, giao cho nhóm hạ tầng. Thời gian xử lý cam kết theo SLA-4H.
+
+Trong thời gian sự cố, giao dịch thanh toán được ghi nhận tạm thời và đối soát lại sau khi hệ thống ổn định. Không có giao dịch nào bị mất.
+
+Nhóm vận hành đã kiểm tra bản sao lưu lúc 23:00 ngày 02/10/2026 và xác nhận dữ liệu toàn vẹn. Báo cáo chi tiết được gửi tới Ban Giám đốc trong ngày 04/10/2026.
+
+Đề nghị các bộ phận rà soát quy trình và gửi phản hồi trước ngày 10/10/2026.

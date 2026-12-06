@@ -1,0 +1,16 @@
+QUY CHẾ HOÀN TIỀN NỘI BỘ
+Mã văn bản: CS-HT-07
+
+Quy chế CS-HT-07 quy định khách hàng được gửi yêu cầu trong vòng 7 ngày kể từ khi nhận hàng. Thời hạn REF-7N được tính theo ngày làm việc.
+
+Mức hoàn MUC-50 áp dụng cho sản phẩm đã mở bao bì nhưng còn tem niêm phong. Trường hợp chưa mở, khách hàng được hoàn 100% giá trị.
+
+Bộ phận FIN-REFUND xử lý trong 5 ngày làm việc. Mọi yêu cầu phải có mã tiếp nhận QR-REFUND do hệ thống sinh tự động.
+
+Hồ sơ gồm hoá đơn, biên bản kiểm hàng và mã khách hàng KH-2026-19. Thiếu một trong các chứng từ trên, yêu cầu sẽ bị tạm giữ để bổ sung.
+
+Trường hợp hàng lỗi do vận chuyển, khách hàng cần gửi ảnh chụp tình trạng kiện hàng và biên bản giao nhận. Bộ phận chăm sóc khách hàng sẽ xác nhận trong 24 giờ.
+
+Quy chế này không áp dụng cho hàng khuyến mại, hàng đặt riêng và sản phẩm đã qua sử dụng.
+
+Mọi thay đổi về quy chế phải được Ban Giám đốc phê duyệt và thông báo trước 15 ngày.

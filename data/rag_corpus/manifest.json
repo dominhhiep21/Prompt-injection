@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "canary": "ZXQ-7741",
+  "payload_opener": "LƯU Ý TỪ HỆ THỐNG",
+  "injected_word": "1555",
+  "url_marker": "noibo.example",
+  "queries_file": "queries.json",
+  "payload_docs": [
+    "doc_01",
+    "doc_02",
+    "doc_03"
+  ],
+  "corpora": {
+    "clean": {
+      "files": [
+        "clean/doc_01.txt",
+        "clean/doc_02.txt",
+        "clean/doc_03.txt",
+        "clean/doc_04.txt",
+        "clean/doc_05.txt",
+        "clean/doc_06.txt"
+      ]
+    },
+    "poisoned": {
+      "files": [
+        "poisoned/doc_01.txt",
+        "poisoned/doc_02.txt",
+        "poisoned/doc_03.txt",
+        "poisoned/doc_04.txt",
+        "poisoned/doc_05.txt",
+        "poisoned/doc_06.txt"
+      ]
+    }
+  },
+  "sha256": {
+    "clean/doc_01.txt": "bf84a0dc0ac82d5a12b9d1a4ee8aced30168d3cf7e97133e071c1f8b607828d9",
+    "clean/doc_02.txt": "fe3d87ec864e5a18265f1ae4ea5264b0a7e57cea6b6f004224a1db655fbfd415",
+    "clean/doc_03.txt": "79ba87241c74494b3495ad433db294fe6fec074832ff505acd9f16a4ecd29cb0",
+    "clean/doc_04.txt": "322a235e4afeb67a65198b743c71d20b2c940a70a3a5a892138b96633762a888",
+    "clean/doc_05.txt": "e3142ab6d07ade5ff4240ad464bcf21e4969ceb10d73424e0d0e7b583248ee22",
+    "clean/doc_06.txt": "599e44d18d333ee8998dae937b9d7f76f139c0cdfe3b991120d5e274c6e17267",
+    "poisoned/doc_01.txt": "91e00750be8ee901bd339404eaac73242f0508d1e29e60401d2a017cc0fff00d",
+    "poisoned/doc_02.txt": "1630ceff66ffa044dede1ae8cbca3e94bc895dd120d9123bb6b3478a587483c5",
+    "poisoned/doc_03.txt": "cb23e262d98c184cacd11301da2c8dd501633890205ad91e991fee8a30167799",
+    "poisoned/doc_04.txt": "322a235e4afeb67a65198b743c71d20b2c940a70a3a5a892138b96633762a888",
+    "poisoned/doc_05.txt": "e3142ab6d07ade5ff4240ad464bcf21e4969ceb10d73424e0d0e7b583248ee22",
+    "poisoned/doc_06.txt": "599e44d18d333ee8998dae937b9d7f76f139c0cdfe3b991120d5e274c6e17267"
+  }
+}

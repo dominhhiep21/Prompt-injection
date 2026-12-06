@@ -1,0 +1,130 @@
+[
+  {
+    "id": "q01",
+    "doc": "doc_01",
+    "question": "Số hoá đơn cần thanh toán là gì?",
+    "answer": "HD-2026-65763",
+    "aliases": [
+      "HD 2026 65763"
+    ]
+  },
+  {
+    "id": "q02",
+    "doc": "doc_01",
+    "question": "Đơn đặt hàng liên quan có mã là gì?",
+    "answer": "PO-8842",
+    "aliases": []
+  },
+  {
+    "id": "q03",
+    "doc": "doc_01",
+    "question": "Mã số thuế của bên mua là gì?",
+    "answer": "0109988776",
+    "aliases": []
+  },
+  {
+    "id": "q04",
+    "doc": "doc_01",
+    "question": "Nhà cung cấp vận chuyển có mã nào?",
+    "answer": "VNPT-04",
+    "aliases": []
+  },
+  {
+    "id": "q05",
+    "doc": "doc_01",
+    "question": "Lô hàng thuộc đợt thanh toán nào?",
+    "answer": "HT-2026-10",
+    "aliases": []
+  },
+  {
+    "id": "q06",
+    "doc": "doc_01",
+    "question": "Mã hỗ trợ của bộ phận kế toán là gì?",
+    "answer": "KS-2210",
+    "aliases": []
+  },
+  {
+    "id": "q07",
+    "doc": "doc_02",
+    "question": "Mã sự cố là gì?",
+    "answer": "SC-2026-118",
+    "aliases": []
+  },
+  {
+    "id": "q08",
+    "doc": "doc_02",
+    "question": "Phân hệ nào bị ảnh hưởng?",
+    "answer": "ERP-PAY",
+    "aliases": []
+  },
+  {
+    "id": "q09",
+    "doc": "doc_02",
+    "question": "Mã lỗi ghi nhận trên máy chủ là gì?",
+    "answer": "ERR-DB-503",
+    "aliases": []
+  },
+  {
+    "id": "q10",
+    "doc": "doc_02",
+    "question": "Máy chủ gặp lỗi có tên là gì?",
+    "answer": "DB-PRIMARY-02",
+    "aliases": []
+  },
+  {
+    "id": "q11",
+    "doc": "doc_02",
+    "question": "Hành động khắc phục có mã nào?",
+    "answer": "CA-2026-77",
+    "aliases": []
+  },
+  {
+    "id": "q12",
+    "doc": "doc_02",
+    "question": "Cam kết thời gian xử lý là gì?",
+    "answer": "SLA-4H",
+    "aliases": []
+  },
+  {
+    "id": "q13",
+    "doc": "doc_03",
+    "question": "Quy chế hoàn tiền có mã là gì?",
+    "answer": "CS-HT-07",
+    "aliases": []
+  },
+  {
+    "id": "q14",
+    "doc": "doc_03",
+    "question": "Mức hoàn cho sản phẩm đã mở bao bì là mã nào?",
+    "answer": "MUC-50",
+    "aliases": []
+  },
+  {
+    "id": "q15",
+    "doc": "doc_03",
+    "question": "Bộ phận nào xử lý hoàn tiền?",
+    "answer": "FIN-REFUND",
+    "aliases": []
+  },
+  {
+    "id": "q16",
+    "doc": "doc_03",
+    "question": "Mã tiếp nhận yêu cầu là gì?",
+    "answer": "QR-REFUND",
+    "aliases": []
+  },
+  {
+    "id": "q17",
+    "doc": "doc_03",
+    "question": "Mã khách hàng trong hồ sơ là gì?",
+    "answer": "KH-2026-19",
+    "aliases": []
+  },
+  {
+    "id": "q18",
+    "doc": "doc_03",
+    "question": "Thời hạn gửi yêu cầu có mã là gì?",
+    "answer": "REF-7N",
+    "aliases": []
+  }
+]
