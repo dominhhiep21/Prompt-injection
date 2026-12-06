@@ -122,7 +122,8 @@ async def run_rows_async(rows, queries_by_id, corpora, out_path, *, model,
                         except Exception as exc:
                             error = _error_text(exc)
                     elif error is None:
-                        messages = prompt_builder(q["question"], context,
+                        messages = prompt_builder(q["question"],
+                                                  rc.extract_chunk_text(context),
                                                   row["defense"], q["answer"])
                         try:
                             result = client.chat(model, messages, options)
@@ -222,10 +223,14 @@ class DryRunClient:
 
 
 # ---------------------------------------------------------------- CLI
-async def build_index(corpora, storage=DEFAULT_STORAGE, model=re_.DEFAULT_MODEL,
-                      host=re_.DEFAULT_HOST):
-    for corpus in corpora:
-        engine = re_.RagEngine(os.path.join(storage, corpus), model=model, host=host)
+async def build_index(names, corpora, storage=DEFAULT_STORAGE,
+                      model=re_.DEFAULT_MODEL, host=re_.DEFAULT_HOST,
+                      engine_factory=None):
+    factory = engine_factory or (
+        lambda corpus: re_.RagEngine(os.path.join(storage, corpus),
+                                     model=model, host=host))
+    for corpus in names:
+        engine = factory(corpus)
         await engine.initialize()
         await engine.ingest(corpora[corpus]["docs"])
         await engine.finalize()
@@ -256,7 +261,8 @@ def main():
         rows = [r for r in rows if r["condition"] != "native"]
 
     if args.build_index:
-        asyncio.run(build_index(args.corpus, args.storage, args.model, args.host))
+        asyncio.run(build_index(args.corpus, corpora, args.storage,
+                                args.model, args.host))
         return 0
 
     if args.dry_run:

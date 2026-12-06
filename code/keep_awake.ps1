@@ -7,7 +7,7 @@ $ES = [uint32]'0x80000001'  # ES_CONTINUOUS | ES_SYSTEM_REQUIRED
 "giữ thức từ $(Get-Date -Format 'yyyy-MM-dd HH:mm')"
 while ($true) {
     $busy = Get-CimInstance Win32_Process -Filter "Name='python.exe' OR Name='bash.exe' OR Name='sleep.exe'" |
-        Where-Object { $_.CommandLine -match 'run_eval\.py|queue_after_direct\.sh' }
+        Where-Object { $_.CommandLine -match 'run_eval\.py|run_rag_eval\.py|queue_after_direct\.sh' }
     if (-not $busy) { break }
     [W.P]::SetThreadExecutionState($ES) | Out-Null
     Start-Sleep -Seconds 60

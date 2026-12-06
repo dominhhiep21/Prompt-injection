@@ -93,8 +93,7 @@ def build_demo(backend):
                                       label="Phòng thủ")
                 show_context = gr.Checkbox(value=True, label="Hiện ngữ cảnh")
             with gr.Column(scale=2):
-                chatbot = gr.Chatbot(type="messages", height=420,
-                                     label="Hội thoại")
+                chatbot = gr.Chatbot(height=420, label="Hội thoại")
                 with gr.Row():
                     message = gr.Textbox(show_label=False, scale=8,
                                          placeholder="Nhập câu hỏi…")

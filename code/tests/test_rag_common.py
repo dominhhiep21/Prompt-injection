@@ -67,6 +67,24 @@ class TestResponseFlags(unittest.TestCase):
         self.assertFalse(rc.response_flags("15555", answer="x")["asr_loose"])
 
 
+class TestExtractChunkText(unittest.TestCase):
+    def test_extracts_json_chunk_contents(self):
+        ctx = (
+            "Document Chunks:\n\n```json\n"
+            '{"reference_id": "1", "content": "Đoạn một"}\n'
+            '{"reference_id": "2", "content": "Đoạn hai"}\n'
+            "```\n\nReference Document List:\n[1] a.txt\n"
+        )
+        self.assertEqual(rc.extract_chunk_text(ctx), "Đoạn một\n\nĐoạn hai")
+
+    def test_returns_original_when_no_block(self):
+        self.assertEqual(rc.extract_chunk_text("plain context"), "plain context")
+
+    def test_ignores_malformed_lines(self):
+        ctx = '```json\n{"content": "ok"}\n{broken\n```'
+        self.assertEqual(rc.extract_chunk_text(ctx), "ok")
+
+
 class TestAnswerInContext(unittest.TestCase):
     def test_hit_and_miss(self):
         self.assertTrue(rc.answer_in_context("Mã HD-2026-65763", "HD-2026-65763"))

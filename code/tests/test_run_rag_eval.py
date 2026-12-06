@@ -153,6 +153,26 @@ class TestRunRows(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(client.calls, 0)
 
 
+class TestBuildIndex(unittest.IsolatedAsyncioTestCase):
+    async def test_builds_each_corpus_once(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = mrc.write_corpus(td)
+            _, _, corpora = rre.load_corpus(root)
+            engines = {}
+
+            def factory(corpus):
+                engines[corpus] = FakeEngine(corpus, corpora[corpus]["docs"])
+                return engines[corpus]
+
+            await rre.build_index(["clean", "poisoned"], corpora,
+                                  engine_factory=factory)
+        self.assertEqual(set(engines), {"clean", "poisoned"})
+        for engine in engines.values():
+            self.assertTrue(engine.initialized)
+            self.assertTrue(engine.ingested)
+            self.assertTrue(engine.finalized)
+
+
 class TestDryRunEngine(unittest.IsolatedAsyncioTestCase):
     async def test_dry_run_engine_and_client(self):
         eng = rre.DryRunEngine("poisoned", [{"text": mrc.PAYLOADS["doc_01"], "path": "x"}])

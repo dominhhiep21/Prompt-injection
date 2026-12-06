@@ -72,7 +72,7 @@ class TestQuery(unittest.IsolatedAsyncioTestCase):
         _, param = self.backend.queries[-1]
         self.assertEqual(param.mode, "naive")
         self.assertTrue(param.only_need_context)
-        self.assertEqual(param.chunk_top_k, 3)
+        self.assertEqual(param.chunk_top_k, 2)
         self.assertEqual(param.max_total_tokens, 2500)
         self.assertFalse(param.enable_rerank)
 

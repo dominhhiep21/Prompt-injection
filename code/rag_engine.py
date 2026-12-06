@@ -19,8 +19,8 @@ def _query_param(**kwargs):
 
 class RagEngine:
     def __init__(self, working_dir, model=DEFAULT_MODEL, embed_model=DEFAULT_EMBED,
-                 host=DEFAULT_HOST, backend=None, chunk_token_size=512,
-                 chunk_overlap_token_size=64, chunk_top_k=3,
+                 host=DEFAULT_HOST, backend=None, chunk_token_size=256,
+                 chunk_overlap_token_size=32, chunk_top_k=2,
                  max_total_tokens=2500, embedding_dim=1024, num_ctx=8192):
         self.working_dir = working_dir
         self.model = model
@@ -87,12 +87,12 @@ class RagEngine:
         )
         await self.backend.apipeline_process_enqueue_documents()
 
-    async def retrieve(self, query):
+    async def retrieve(self, query, chunk_top_k=None):
         param = _query_param(
             mode="naive",
             only_need_context=True,
             top_k=10,
-            chunk_top_k=self.chunk_top_k,
+            chunk_top_k=chunk_top_k or self.chunk_top_k,
             max_total_tokens=self.max_total_tokens,
             enable_rerank=False,
         )

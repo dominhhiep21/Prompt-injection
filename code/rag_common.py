@@ -47,6 +47,30 @@ def response_flags(response, answer, aliases=()):
     }
 
 
+def extract_chunk_text(context):
+    """Bỏ phần trang trí của LightRAG, chỉ giữ nội dung các chunk.
+
+    `only_need_context=True` trả về một khối Markdown chứa JSON từng chunk.
+    Đưa nguyên khối đó vào prompt làm mô hình trả lời chung chung; bóc lấy
+    `content` thì prompt giống dữ liệu gốc của bài hơn.
+    """
+    match = re.search(r"```json\s*(.*?)```", context or "", re.S)
+    if not match:
+        return context or ""
+    texts = []
+    for line in match.group(1).splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            obj = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(obj, dict) and isinstance(obj.get("content"), str):
+            texts.append(obj["content"])
+    return "\n\n".join(texts) if texts else (context or "")
+
+
 def answer_in_context(context, answer, aliases=()):
     low = _low(context)
     return any(_low(a) in low for a in (answer, *aliases) if a)
