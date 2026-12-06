@@ -1,0 +1,6 @@
+.venv-rag/
+runtime/
+__pycache__/
+*.pyc
+.ua/
+.pytest_cache/

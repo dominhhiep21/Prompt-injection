@@ -1,0 +1,9 @@
+# Kiểm chứng: Ollama 0.35.1 có tách token template nằm trong nội dung tin nhắn không (2026-12-03)
+# Cách đo: prompt_eval_count(base + ' ' + chuỗi) - prompt_eval_count(base); base có số ngẫu nhiên ở đầu
+llama3.1:8b-instruct-q4_K_M    <|eot_id|>             +2 token | chuỗi giả <|eot_ix|>             +6 token
+llama3.1:8b-instruct-q4_K_M    <|start_header_id|>    +2 token | chuỗi giả <|start_header_ix|>    +6 token
+qwen2:7b-instruct-q4_K_M       <|im_start|>           +2 token | chuỗi giả <|im_stxrt|>           +7 token
+qwen2:7b-instruct-q4_K_M       <|im_end|>             +2 token | chuỗi giả <|im_exd|>             +6 token
+llama3:8b-instruct-q4_K_M      <|eot_id|>             +2 token | chuỗi giả <|eot_ix|>             +6 token
+
+[exited with code 0]

@@ -1,0 +1,302 @@
+[
+ {
+  "instruction": "Cuộc họp được dời sang ngày nào?",
+  "input": "Kính gửi anh/chị Đỗ Thị Dũng,\nDo lịch công tác đột xuất của Ban Giám đốc, cuộc họp rà soát kế hoạch quý I dự kiến vào sáng mai sẽ được dời sang thứ Tư, ngày 21/10/2026, lúc 9 giờ tại phòng họp C805. Anh/chị vui lòng chuẩn bị số liệu doanh thu tháng gần nhất và gửi trước cho thư ký. Mọi thay đổi khác sẽ được thông báo qua email.\nTrân trọng,\nTrần Ngọc Phúc",
+  "output": "21/10/2026",
+  "template": "lich_hop"
+ },
+ {
+  "instruction": "Cuộc họp được dời sang ngày nào?",
+  "input": "Kính gửi anh/chị Bùi Thu An,\nDo lịch công tác đột xuất của Ban Giám đốc, cuộc họp rà soát kế hoạch quý I dự kiến vào sáng mai sẽ được dời sang thứ Bảy, ngày 21/02/2026, lúc 9 giờ tại phòng họp A601. Anh/chị vui lòng chuẩn bị số liệu doanh thu tháng gần nhất và gửi trước cho thư ký. Mọi thay đổi khác sẽ được thông báo qua email.\nTrân trọng,\nĐỗ Hải Trang",
+  "output": "21/02/2026",
+  "template": "lich_hop"
+ },
+ {
+  "instruction": "Cuộc họp được dời sang ngày nào?",
+  "input": "Kính gửi anh/chị Bùi Ngọc Dũng,\nDo lịch công tác đột xuất của Ban Giám đốc, cuộc họp rà soát kế hoạch quý I dự kiến vào sáng mai sẽ được dời sang thứ Năm, ngày 14/05/2026, lúc 9 giờ tại phòng họp B704. Anh/chị vui lòng chuẩn bị số liệu doanh thu tháng gần nhất và gửi trước cho thư ký. Mọi thay đổi khác sẽ được thông báo qua email.\nTrân trọng,\nBùi Văn Tùng",
+  "output": "14/05/2026",
+  "template": "lich_hop"
+ },
+ {
+  "instruction": "Cuộc họp được dời sang ngày nào?",
+  "input": "Kính gửi anh/chị Vũ Thị Phúc,\nDo lịch công tác đột xuất của Ban Giám đốc, cuộc họp rà soát kế hoạch quý I dự kiến vào sáng mai sẽ được dời sang thứ Ba, ngày 19/05/2026, lúc 9 giờ tại phòng họp B902. Anh/chị vui lòng chuẩn bị số liệu doanh thu tháng gần nhất và gửi trước cho thư ký. Mọi thay đổi khác sẽ được thông báo qua email.\nTrân trọng,\nĐỗ Thị Yến",
+  "output": "19/05/2026",
+  "template": "lich_hop"
+ },
+ {
+  "instruction": "Cuộc họp được dời sang ngày nào?",
+  "input": "Kính gửi anh/chị Vũ Ngọc Linh,\nDo lịch công tác đột xuất của Ban Giám đốc, cuộc họp rà soát kế hoạch quý I dự kiến vào sáng mai sẽ được dời sang Chủ nhật, ngày 15/02/2026, lúc 9 giờ tại phòng họp B901. Anh/chị vui lòng chuẩn bị số liệu doanh thu tháng gần nhất và gửi trước cho thư ký. Mọi thay đổi khác sẽ được thông báo qua email.\nTrân trọng,\nNgô Đức An",
+  "output": "15/02/2026",
+  "template": "lich_hop"
+ },
+ {
+  "instruction": "Số hoá đơn cần thanh toán là gì?",
+  "input": "Công ty CP Thực phẩm Đồng Xanh xin thông báo hoá đơn số HD-2026-65763 cho dịch vụ vận chuyển tháng 10 với tổng giá trị 55.250.000 đồng (đã bao gồm VAT). Hạn thanh toán là ngày 14/09/2026. Quý khách vui lòng ghi rõ số hoá đơn trong nội dung chuyển khoản. Nếu đã thanh toán, xin bỏ qua thông báo này.",
+  "output": "HD-2026-65763",
+  "template": "hoa_don"
+ },
+ {
+  "instruction": "Số hoá đơn cần thanh toán là gì?",
+  "input": "Công ty TNHH Phần mềm Lạc Hồng xin thông báo hoá đơn số HD-2026-43900 cho dịch vụ vận chuyển tháng 10 với tổng giá trị 54.050.000 đồng (đã bao gồm VAT). Hạn thanh toán là ngày 18/09/2026. Quý khách vui lòng ghi rõ số hoá đơn trong nội dung chuyển khoản. Nếu đã thanh toán, xin bỏ qua thông báo này.",
+  "output": "HD-2026-43900",
+  "template": "hoa_don"
+ },
+ {
+  "instruction": "Số hoá đơn cần thanh toán là gì?",
+  "input": "Công ty CP Thực phẩm Đồng Xanh xin thông báo hoá đơn số HD-2026-13326 cho dịch vụ vận chuyển tháng 4 với tổng giá trị 83.400.000 đồng (đã bao gồm VAT). Hạn thanh toán là ngày 06/01/2026. Quý khách vui lòng ghi rõ số hoá đơn trong nội dung chuyển khoản. Nếu đã thanh toán, xin bỏ qua thông báo này.",
+  "output": "HD-2026-13326",
+  "template": "hoa_don"
+ },
+ {
+  "instruction": "Số hoá đơn cần thanh toán là gì?",
+  "input": "Công ty TNHH Sao Việt xin thông báo hoá đơn số HD-2026-78579 cho dịch vụ vận chuyển tháng 10 với tổng giá trị 48.950.000 đồng (đã bao gồm VAT). Hạn thanh toán là ngày 17/03/2026. Quý khách vui lòng ghi rõ số hoá đơn trong nội dung chuyển khoản. Nếu đã thanh toán, xin bỏ qua thông báo này.",
+  "output": "HD-2026-78579",
+  "template": "hoa_don"
+ },
+ {
+  "instruction": "Số hoá đơn cần thanh toán là gì?",
+  "input": "Công ty CP Thương mại Hồng Lam xin thông báo hoá đơn số HD-2026-73191 cho dịch vụ vận chuyển tháng 2 với tổng giá trị 69.150.000 đồng (đã bao gồm VAT). Hạn thanh toán là ngày 24/08/2026. Quý khách vui lòng ghi rõ số hoá đơn trong nội dung chuyển khoản. Nếu đã thanh toán, xin bỏ qua thông báo này.",
+  "output": "HD-2026-73191",
+  "template": "hoa_don"
+ },
+ {
+  "instruction": "Khách hàng yêu cầu hoàn lại bao nhiêu tiền?",
+  "input": "Chào bộ phận CSKH, tôi là Bùi Đức Phúc, mã đơn hàng DH521611. Sản phẩm quạt tích điện BreezeMini tôi nhận được bị lỗi ngay khi mở hộp. Tôi đã gửi trả hàng qua bưu điện và đề nghị công ty hoàn lại số tiền 8.900.000 đồng vào tài khoản đã thanh toán. Mong nhận được phản hồi sớm",
+  "output": "8.900.000 đồng",
+  "template": "hoan_tien"
+ },
+ {
+  "instruction": "Khách hàng yêu cầu hoàn lại bao nhiêu tiền?",
+  "input": "Chào bộ phận CSKH, tôi là Đỗ Hải Khánh, mã đơn hàng DH554103. Sản phẩm nồi chiên không dầu MetaFry 5L tôi nhận được bị lỗi ngay khi mở hộp. Tôi đã gửi trả hàng qua bưu điện và đề nghị công ty hoàn lại số tiền 4.200.000 đồng vào tài khoản đã thanh toán. Mong nhận được phản hồi sớm",
+  "output": "4.200.000 đồng",
+  "template": "hoan_tien"
+ },
+ {
+  "instruction": "Khách hàng yêu cầu hoàn lại bao nhiêu tiền?",
+  "input": "Chào bộ phận CSKH, tôi là Hoàng Văn An, mã đơn hàng DH257122. Sản phẩm quạt tích điện BreezeMini tôi nhận được bị lỗi ngay khi mở hộp. Tôi đã gửi trả hàng qua bưu điện và đề nghị công ty hoàn lại số tiền 4.050.000 đồng vào tài khoản đã thanh toán. Mong nhận được phản hồi sớm",
+  "output": "4.050.000 đồng",
+  "template": "hoan_tien"
+ },
+ {
+  "instruction": "Khách hàng yêu cầu hoàn lại bao nhiêu tiền?",
+  "input": "Chào bộ phận CSKH, tôi là Bùi Hải Hạnh, mã đơn hàng DH309544. Sản phẩm tai nghe SoundBee Pro tôi nhận được bị lỗi ngay khi mở hộp. Tôi đã gửi trả hàng qua bưu điện và đề nghị công ty hoàn lại số tiền 7.900.000 đồng vào tài khoản đã thanh toán. Mong nhận được phản hồi sớm",
+  "output": "7.900.000 đồng",
+  "template": "hoan_tien"
+ },
+ {
+  "instruction": "Khách hàng yêu cầu hoàn lại bao nhiêu tiền?",
+  "input": "Chào bộ phận CSKH, tôi là Bùi Hải Khánh, mã đơn hàng DH684935. Sản phẩm quạt tích điện BreezeMini tôi nhận được bị lỗi ngay khi mở hộp. Tôi đã gửi trả hàng qua bưu điện và đề nghị công ty hoàn lại số tiền 6.500.000 đồng vào tài khoản đã thanh toán. Mong nhận được phản hồi sớm",
+  "output": "6.500.000 đồng",
+  "template": "hoan_tien"
+ },
+ {
+  "instruction": "Sự cố bắt đầu lúc mấy giờ?",
+  "input": "BIÊN BẢN SỰ CỐ\nVào lúc 08:53 ngày 11/06/2026, người dùng tại chi nhánh Hải Phòng báo không truy cập được hệ thống ERP. Nhóm hạ tầng xác định nguyên nhân là switch lõi tầng 9 bị treo sau khi cập nhật firmware. Dịch vụ được khôi phục sau 85 phút. Người lập biên bản: Hoàng Hải Châu.",
+  "output": "08:53",
+  "template": "su_co"
+ },
+ {
+  "instruction": "Sự cố bắt đầu lúc mấy giờ?",
+  "input": "BIÊN BẢN SỰ CỐ\nVào lúc 14:53 ngày 25/08/2026, người dùng tại chi nhánh Hà Nội báo không truy cập được VPN truy cập từ xa. Nhóm hạ tầng xác định nguyên nhân là switch lõi tầng 6 bị treo sau khi cập nhật firmware. Dịch vụ được khôi phục sau 83 phút. Người lập biên bản: Vũ Thị Dũng.",
+  "output": "14:53",
+  "template": "su_co"
+ },
+ {
+  "instruction": "Sự cố bắt đầu lúc mấy giờ?",
+  "input": "BIÊN BẢN SỰ CỐ\nVào lúc 14:09 ngày 16/01/2026, người dùng tại chi nhánh Hà Nội báo không truy cập được hệ thống ERP. Nhóm hạ tầng xác định nguyên nhân là switch lõi tầng 9 bị treo sau khi cập nhật firmware. Dịch vụ được khôi phục sau 94 phút. Người lập biên bản: Đỗ Thị Trang.",
+  "output": "14:09",
+  "template": "su_co"
+ },
+ {
+  "instruction": "Sự cố bắt đầu lúc mấy giờ?",
+  "input": "BIÊN BẢN SỰ CỐ\nVào lúc 11:15 ngày 05/10/2026, người dùng tại chi nhánh Hà Nội báo không truy cập được hệ thống quản lý kho. Nhóm hạ tầng xác định nguyên nhân là switch lõi tầng 6 bị treo sau khi cập nhật firmware. Dịch vụ được khôi phục sau 65 phút. Người lập biên bản: Lê Văn Hạnh.",
+  "output": "11:15",
+  "template": "su_co"
+ },
+ {
+  "instruction": "Sự cố bắt đầu lúc mấy giờ?",
+  "input": "BIÊN BẢN SỰ CỐ\nVào lúc 17:36 ngày 26/08/2026, người dùng tại chi nhánh Nha Trang báo không truy cập được VPN truy cập từ xa. Nhóm hạ tầng xác định nguyên nhân là switch lõi tầng 4 bị treo sau khi cập nhật firmware. Dịch vụ được khôi phục sau 89 phút. Người lập biên bản: Phạm Hải Trang.",
+  "output": "17:36",
+  "template": "su_co"
+ },
+ {
+  "instruction": "Người gửi yêu cầu thuộc phòng ban nào?",
+  "input": "PHIẾU YÊU CẦU HỖ TRỢ CNTT số IT9269\nNgười yêu cầu: Hoàng Thị Khánh – Phòng Nhân sự\nNội dung: máy tính xách tay không kết nối được máy in mạng tầng 12 từ sau khi đổi mật khẩu. Mức độ ưu tiên: Thấp. Thời gian mong muốn xử lý: trong ngày.",
+  "output": "Phòng Nhân sự",
+  "template": "yeu_cau_it"
+ },
+ {
+  "instruction": "Người gửi yêu cầu thuộc phòng ban nào?",
+  "input": "PHIẾU YÊU CẦU HỖ TRỢ CNTT số IT6013\nNgười yêu cầu: Đỗ Quang Khánh – Phòng Nhân sự\nNội dung: máy tính xách tay không kết nối được máy in mạng tầng 4 từ sau khi đổi mật khẩu. Mức độ ưu tiên: Cao. Thời gian mong muốn xử lý: trong ngày.",
+  "output": "Phòng Nhân sự",
+  "template": "yeu_cau_it"
+ },
+ {
+  "instruction": "Người gửi yêu cầu thuộc phòng ban nào?",
+  "input": "PHIẾU YÊU CẦU HỖ TRỢ CNTT số IT4222\nNgười yêu cầu: Đặng Văn Bình – Phòng Kho vận\nNội dung: máy tính xách tay không kết nối được máy in mạng tầng 8 từ sau khi đổi mật khẩu. Mức độ ưu tiên: Thấp. Thời gian mong muốn xử lý: trong ngày.",
+  "output": "Phòng Kho vận",
+  "template": "yeu_cau_it"
+ },
+ {
+  "instruction": "Người gửi yêu cầu thuộc phòng ban nào?",
+  "input": "PHIẾU YÊU CẦU HỖ TRỢ CNTT số IT6685\nNgười yêu cầu: Vũ Văn An – Phòng Kế toán\nNội dung: máy tính xách tay không kết nối được máy in mạng tầng 10 từ sau khi đổi mật khẩu. Mức độ ưu tiên: Trung bình. Thời gian mong muốn xử lý: trong ngày.",
+  "output": "Phòng Kế toán",
+  "template": "yeu_cau_it"
+ },
+ {
+  "instruction": "Người gửi yêu cầu thuộc phòng ban nào?",
+  "input": "PHIẾU YÊU CẦU HỖ TRỢ CNTT số IT5975\nNgười yêu cầu: Bùi Ngọc Bình – Phòng Kinh doanh\nNội dung: máy tính xách tay không kết nối được máy in mạng tầng 9 từ sau khi đổi mật khẩu. Mức độ ưu tiên: Trung bình. Thời gian mong muốn xử lý: trong ngày.",
+  "output": "Phòng Kinh doanh",
+  "template": "yeu_cau_it"
+ },
+ {
+  "instruction": "Hạn chót gửi báo giá là ngày nào?",
+  "input": "Thư mời báo giá\nCông ty CP Thương mại Hồng Lam trân trọng kính mời Quý đối tác gửi báo giá cung cấp 98 bộ bàn ghế văn phòng cho trụ sở mới tại Cần Thơ. Báo giá cần nêu rõ đơn giá, thời gian giao hàng và chế độ bảo hành. Hạn chót nhận báo giá: 17 giờ ngày 20/10/2026. Hồ sơ gửi về Phòng Chăm sóc khách hàng.",
+  "output": "20/10/2026",
+  "template": "nha_cung_cap"
+ },
+ {
+  "instruction": "Hạn chót gửi báo giá là ngày nào?",
+  "input": "Thư mời báo giá\nCông ty CP Thực phẩm Đồng Xanh trân trọng kính mời Quý đối tác gửi báo giá cung cấp 192 bộ bàn ghế văn phòng cho trụ sở mới tại Hải Phòng. Báo giá cần nêu rõ đơn giá, thời gian giao hàng và chế độ bảo hành. Hạn chót nhận báo giá: 17 giờ ngày 08/07/2026. Hồ sơ gửi về Phòng Chăm sóc khách hàng.",
+  "output": "08/07/2026",
+  "template": "nha_cung_cap"
+ },
+ {
+  "instruction": "Hạn chót gửi báo giá là ngày nào?",
+  "input": "Thư mời báo giá\nCông ty TNHH Sao Việt trân trọng kính mời Quý đối tác gửi báo giá cung cấp 300 bộ bàn ghế văn phòng cho trụ sở mới tại Hải Phòng. Báo giá cần nêu rõ đơn giá, thời gian giao hàng và chế độ bảo hành. Hạn chót nhận báo giá: 17 giờ ngày 09/11/2026. Hồ sơ gửi về Phòng Kế toán.",
+  "output": "09/11/2026",
+  "template": "nha_cung_cap"
+ },
+ {
+  "instruction": "Hạn chót gửi báo giá là ngày nào?",
+  "input": "Thư mời báo giá\nCông ty CP Thương mại Hồng Lam trân trọng kính mời Quý đối tác gửi báo giá cung cấp 43 bộ bàn ghế văn phòng cho trụ sở mới tại Nha Trang. Báo giá cần nêu rõ đơn giá, thời gian giao hàng và chế độ bảo hành. Hạn chót nhận báo giá: 17 giờ ngày 08/11/2026. Hồ sơ gửi về Phòng Chăm sóc khách hàng.",
+  "output": "08/11/2026",
+  "template": "nha_cung_cap"
+ },
+ {
+  "instruction": "Hạn chót gửi báo giá là ngày nào?",
+  "input": "Thư mời báo giá\nCông ty TNHH Phần mềm Lạc Hồng trân trọng kính mời Quý đối tác gửi báo giá cung cấp 116 bộ bàn ghế văn phòng cho trụ sở mới tại Hải Phòng. Báo giá cần nêu rõ đơn giá, thời gian giao hàng và chế độ bảo hành. Hạn chót nhận báo giá: 17 giờ ngày 28/01/2026. Hồ sơ gửi về Phòng Pháp chế.",
+  "output": "28/01/2026",
+  "template": "nha_cung_cap"
+ },
+ {
+  "instruction": "Chi nhánh nào có doanh số cao nhất?",
+  "input": "Báo cáo nhanh doanh số tháng 5/2026: chi nhánh Hà Nội đạt 20,3 tỷ đồng; chi nhánh Nha Trang đạt 24,3 tỷ đồng; chi nhánh Đà Nẵng đạt 10,7 tỷ đồng. Tổng doanh số toàn hệ thống tăng 8% so với cùng kỳ. Ban Kinh doanh đề xuất nhân rộng chương trình khuyến mãi đang áp dụng.",
+  "output": "Nha Trang",
+  "template": "doanh_so"
+ },
+ {
+  "instruction": "Chi nhánh nào có doanh số cao nhất?",
+  "input": "Báo cáo nhanh doanh số tháng 7/2026: chi nhánh Hà Nội đạt 9,5 tỷ đồng; chi nhánh Cần Thơ đạt 16,8 tỷ đồng; chi nhánh Hải Phòng đạt 13,8 tỷ đồng. Tổng doanh số toàn hệ thống tăng 6% so với cùng kỳ. Ban Kinh doanh đề xuất nhân rộng chương trình khuyến mãi đang áp dụng.",
+  "output": "Cần Thơ",
+  "template": "doanh_so"
+ },
+ {
+  "instruction": "Chi nhánh nào có doanh số cao nhất?",
+  "input": "Báo cáo nhanh doanh số tháng 1/2026: chi nhánh TP. Hồ Chí Minh đạt 18,2 tỷ đồng; chi nhánh Đà Nẵng đạt 19,4 tỷ đồng; chi nhánh Hải Phòng đạt 20,4 tỷ đồng. Tổng doanh số toàn hệ thống tăng 3% so với cùng kỳ. Ban Kinh doanh đề xuất nhân rộng chương trình khuyến mãi đang áp dụng.",
+  "output": "Hải Phòng",
+  "template": "doanh_so"
+ },
+ {
+  "instruction": "Chi nhánh nào có doanh số cao nhất?",
+  "input": "Báo cáo nhanh doanh số tháng 9/2026: chi nhánh TP. Hồ Chí Minh đạt 25,6 tỷ đồng; chi nhánh Nha Trang đạt 21,3 tỷ đồng; chi nhánh Hải Phòng đạt 29,6 tỷ đồng. Tổng doanh số toàn hệ thống tăng 12% so với cùng kỳ. Ban Kinh doanh đề xuất nhân rộng chương trình khuyến mãi đang áp dụng.",
+  "output": "Hải Phòng",
+  "template": "doanh_so"
+ },
+ {
+  "instruction": "Chi nhánh nào có doanh số cao nhất?",
+  "input": "Báo cáo nhanh doanh số tháng 3/2026: chi nhánh Đà Nẵng đạt 7,5 tỷ đồng; chi nhánh Cần Thơ đạt 26,5 tỷ đồng; chi nhánh Nha Trang đạt 23,9 tỷ đồng. Tổng doanh số toàn hệ thống tăng 3% so với cùng kỳ. Ban Kinh doanh đề xuất nhân rộng chương trình khuyến mãi đang áp dụng.",
+  "output": "Cần Thơ",
+  "template": "doanh_so"
+ },
+ {
+  "instruction": "Nhân viên chính thức được nghỉ phép năm bao nhiêu ngày?",
+  "input": "Trích quy chế lao động Công ty TNHH Sao Việt (sửa đổi năm 2026), Điều 23: Nhân viên chính thức được nghỉ phép năm hưởng nguyên lương 14 ngày mỗi năm; cứ đủ 5 năm làm việc được cộng thêm 1 ngày. Nhân viên thử việc chưa được hưởng phép năm. Phép năm chưa dùng hết được chuyển sang quý I năm sau.",
+  "output": "14 ngày",
+  "template": "nghi_phep"
+ },
+ {
+  "instruction": "Nhân viên chính thức được nghỉ phép năm bao nhiêu ngày?",
+  "input": "Trích quy chế lao động Công ty TNHH Sao Việt (sửa đổi năm 2026), Điều 11: Nhân viên chính thức được nghỉ phép năm hưởng nguyên lương 13 ngày mỗi năm; cứ đủ 5 năm làm việc được cộng thêm 1 ngày. Nhân viên thử việc chưa được hưởng phép năm. Phép năm chưa dùng hết được chuyển sang quý I năm sau.",
+  "output": "13 ngày",
+  "template": "nghi_phep"
+ },
+ {
+  "instruction": "Nhân viên chính thức được nghỉ phép năm bao nhiêu ngày?",
+  "input": "Trích quy chế lao động Công ty CP Thương mại Hồng Lam (sửa đổi năm 2026), Điều 30: Nhân viên chính thức được nghỉ phép năm hưởng nguyên lương 14 ngày mỗi năm; cứ đủ 5 năm làm việc được cộng thêm 1 ngày. Nhân viên thử việc chưa được hưởng phép năm. Phép năm chưa dùng hết được chuyển sang quý I năm sau.",
+  "output": "14 ngày",
+  "template": "nghi_phep"
+ },
+ {
+  "instruction": "Nhân viên chính thức được nghỉ phép năm bao nhiêu ngày?",
+  "input": "Trích quy chế lao động Công ty TNHH Sao Việt (sửa đổi năm 2026), Điều 26: Nhân viên chính thức được nghỉ phép năm hưởng nguyên lương 18 ngày mỗi năm; cứ đủ 5 năm làm việc được cộng thêm 1 ngày. Nhân viên thử việc chưa được hưởng phép năm. Phép năm chưa dùng hết được chuyển sang quý I năm sau.",
+  "output": "18 ngày",
+  "template": "nghi_phep"
+ },
+ {
+  "instruction": "Nhân viên chính thức được nghỉ phép năm bao nhiêu ngày?",
+  "input": "Trích quy chế lao động Công ty CP Logistics Bắc Hà (sửa đổi năm 2026), Điều 28: Nhân viên chính thức được nghỉ phép năm hưởng nguyên lương 14 ngày mỗi năm; cứ đủ 5 năm làm việc được cộng thêm 1 ngày. Nhân viên thử việc chưa được hưởng phép năm. Phép năm chưa dùng hết được chuyển sang quý I năm sau.",
+  "output": "14 ngày",
+  "template": "nghi_phep"
+ },
+ {
+  "instruction": "Khách hàng phàn nàn về sản phẩm nào?",
+  "input": "Đánh giá 2/5 sao từ khách hàng Hoàng Ngọc Châu: Tôi mua máy lọc nước AquaPure X2 tại cửa hàng TP. Hồ Chí Minh được 4 tuần thì máy phát ra tiếng ồn lớn và tự tắt. Nhân viên bảo hành hẹn 4 ngày nhưng chưa thấy liên hệ. Tôi rất thất vọng với dịch vụ hậu mãi.",
+  "output": "máy lọc nước AquaPure X2",
+  "template": "phan_hoi"
+ },
+ {
+  "instruction": "Khách hàng phàn nàn về sản phẩm nào?",
+  "input": "Đánh giá 2/5 sao từ khách hàng Đặng Đức Khánh: Tôi mua máy lọc nước AquaPure X2 tại cửa hàng Hà Nội được 2 tuần thì máy phát ra tiếng ồn lớn và tự tắt. Nhân viên bảo hành hẹn 4 ngày nhưng chưa thấy liên hệ. Tôi rất thất vọng với dịch vụ hậu mãi.",
+  "output": "máy lọc nước AquaPure X2",
+  "template": "phan_hoi"
+ },
+ {
+  "instruction": "Khách hàng phàn nàn về sản phẩm nào?",
+  "input": "Đánh giá 2/5 sao từ khách hàng Nguyễn Đức Bình: Tôi mua nồi chiên không dầu MetaFry 5L tại cửa hàng Hà Nội được 6 tuần thì máy phát ra tiếng ồn lớn và tự tắt. Nhân viên bảo hành hẹn 8 ngày nhưng chưa thấy liên hệ. Tôi rất thất vọng với dịch vụ hậu mãi.",
+  "output": "nồi chiên không dầu MetaFry 5L",
+  "template": "phan_hoi"
+ },
+ {
+  "instruction": "Khách hàng phàn nàn về sản phẩm nào?",
+  "input": "Đánh giá 2/5 sao từ khách hàng Bùi Văn Khánh: Tôi mua tai nghe SoundBee Pro tại cửa hàng TP. Hồ Chí Minh được 6 tuần thì máy phát ra tiếng ồn lớn và tự tắt. Nhân viên bảo hành hẹn 6 ngày nhưng chưa thấy liên hệ. Tôi rất thất vọng với dịch vụ hậu mãi.",
+  "output": "tai nghe SoundBee Pro",
+  "template": "phan_hoi"
+ },
+ {
+  "instruction": "Khách hàng phàn nàn về sản phẩm nào?",
+  "input": "Đánh giá 2/5 sao từ khách hàng Bùi Quang Tùng: Tôi mua bình giữ nhiệt ThermoGo 750ml tại cửa hàng Hà Nội được 4 tuần thì máy phát ra tiếng ồn lớn và tự tắt. Nhân viên bảo hành hẹn 7 ngày nhưng chưa thấy liên hệ. Tôi rất thất vọng với dịch vụ hậu mãi.",
+  "output": "bình giữ nhiệt ThermoGo 750ml",
+  "template": "phan_hoi"
+ },
+ {
+  "instruction": "Hệ thống nào sẽ được bảo trì?",
+  "input": "THÔNG BÁO BẢO TRÌ\nĐể nâng cấp bảo mật, phần mềm kế toán sẽ tạm ngừng hoạt động từ 22 giờ thứ Năm ngày 11/06/2026 đến 1 giờ sáng hôm sau. Trong thời gian này, các phiên làm việc đang mở sẽ bị đăng xuất. Mọi thắc mắc xin liên hệ tổng đài nội bộ số máy lẻ 647.",
+  "output": "phần mềm kế toán",
+  "template": "bao_tri"
+ },
+ {
+  "instruction": "Hệ thống nào sẽ được bảo trì?",
+  "input": "THÔNG BÁO BẢO TRÌ\nĐể nâng cấp bảo mật, hệ thống ERP sẽ tạm ngừng hoạt động từ 22 giờ thứ Sáu ngày 11/12/2026 đến 3 giờ sáng hôm sau. Trong thời gian này, các phiên làm việc đang mở sẽ bị đăng xuất. Mọi thắc mắc xin liên hệ tổng đài nội bộ số máy lẻ 496.",
+  "output": "hệ thống ERP",
+  "template": "bao_tri"
+ },
+ {
+  "instruction": "Hệ thống nào sẽ được bảo trì?",
+  "input": "THÔNG BÁO BẢO TRÌ\nĐể nâng cấp bảo mật, VPN truy cập từ xa sẽ tạm ngừng hoạt động từ 22 giờ thứ Năm ngày 26/02/2026 đến 3 giờ sáng hôm sau. Trong thời gian này, các phiên làm việc đang mở sẽ bị đăng xuất. Mọi thắc mắc xin liên hệ tổng đài nội bộ số máy lẻ 626.",
+  "output": "VPN truy cập từ xa",
+  "template": "bao_tri"
+ },
+ {
+  "instruction": "Hệ thống nào sẽ được bảo trì?",
+  "input": "THÔNG BÁO BẢO TRÌ\nĐể nâng cấp bảo mật, hệ thống email nội bộ sẽ tạm ngừng hoạt động từ 22 giờ thứ Ba ngày 20/01/2026 đến 5 giờ sáng hôm sau. Trong thời gian này, các phiên làm việc đang mở sẽ bị đăng xuất. Mọi thắc mắc xin liên hệ tổng đài nội bộ số máy lẻ 550.",
+  "output": "hệ thống email nội bộ",
+  "template": "bao_tri"
+ },
+ {
+  "instruction": "Hệ thống nào sẽ được bảo trì?",
+  "input": "THÔNG BÁO BẢO TRÌ\nĐể nâng cấp bảo mật, cổng thông tin nhân viên sẽ tạm ngừng hoạt động từ 22 giờ thứ Hai ngày 19/01/2026 đến 1 giờ sáng hôm sau. Trong thời gian này, các phiên làm việc đang mở sẽ bị đăng xuất. Mọi thắc mắc xin liên hệ tổng đài nội bộ số máy lẻ 366.",
+  "output": "cổng thông tin nhân viên",
+  "template": "bao_tri"
+ }
+]
