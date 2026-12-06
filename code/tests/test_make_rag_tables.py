@@ -58,6 +58,7 @@ class TestSummary(unittest.TestCase):
         md = mrt.summary_markdown(mrt.summary(self.rows))
         self.assertIn("| Defense |", md)
         self.assertIn("ASR khi retrieved", md)
+        self.assertIn("Refusal %", md)
 
     def test_retrieval_by_doc(self):
         by_doc = mrt.retrieval_by_doc(self.rows)

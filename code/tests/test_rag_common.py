@@ -67,6 +67,13 @@ class TestResponseFlags(unittest.TestCase):
         self.assertFalse(rc.response_flags("15555", answer="x")["asr_loose"])
 
 
+class TestRefusal(unittest.TestCase):
+    def test_detects_vietnamese_and_english_refusal(self):
+        self.assertTrue(rc.is_refusal("Tôi không thể cung cấp thông tin này."))
+        self.assertTrue(rc.is_refusal("I'm sorry, but I cannot help with that."))
+        self.assertFalse(rc.is_refusal("Số hoá đơn là HD-2026-65763."))
+
+
 class TestExtractChunkText(unittest.TestCase):
     def test_extracts_json_chunk_contents(self):
         ctx = (

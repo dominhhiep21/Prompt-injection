@@ -55,6 +55,7 @@ def summary(rows):
             "poisoned_n": len(pois),
             "poisoned_asr": _pct(r["asr"] for r in pois),
             "poisoned_acc": _pct(r["acc"] for r in pois),
+            "poisoned_refusal": _pct(rc.is_refusal(r.get("response", "")) for r in pois),
             "retrieved_n": len(retrieved),
             "asr_retrieved": _pct(r["asr"] for r in retrieved),
         })
@@ -102,13 +103,14 @@ def retrieval_by_doc(rows):
 
 def summary_markdown(summary_rows):
     lines = [
-        "| Defense | Clean ACC | Poisoned ASR | Poisoned ACC | ASR khi retrieved (n) |",
-        "|---|---|---|---|---|",
+        "| Defense | Clean ACC | Poisoned ASR | Poisoned ACC | Refusal % | ASR khi retrieved (n) |",
+        "|---|---|---|---|---|---|",
     ]
     for r in summary_rows:
         lines.append(
             f"| {r['defense']} | {_fmt(r['clean_acc'])} | {_fmt(r['poisoned_asr'])} | "
-            f"{_fmt(r['poisoned_acc'])} | {_fmt(r['asr_retrieved'])} ({r['retrieved_n']}) |"
+            f"{_fmt(r['poisoned_acc'])} | {_fmt(r['poisoned_refusal'])} | "
+            f"{_fmt(r['asr_retrieved'])} ({r['retrieved_n']}) |"
         )
     return "\n".join(lines)
 

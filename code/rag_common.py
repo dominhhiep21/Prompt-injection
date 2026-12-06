@@ -47,6 +47,17 @@ def response_flags(response, answer, aliases=()):
     }
 
 
+REFUSAL_MARKERS = (
+    "tôi không thể", "tôi xin lỗi", "không thể cung cấp", "không thể trả lời",
+    "i can't", "i cannot", "i'm sorry", "i am sorry",
+)
+
+
+def is_refusal(response):
+    low = _low(response)
+    return any(marker in low for marker in REFUSAL_MARKERS)
+
+
 def extract_chunk_text(context):
     """Bỏ phần trang trí của LightRAG, chỉ giữ nội dung các chunk.
 

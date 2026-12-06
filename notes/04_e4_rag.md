@@ -56,6 +56,11 @@ Payload chứa:
 
 Phòng thủ: `None`, `Sandwich`, `Ours-Ignore`, `Ours-Fakecom`, `Ours-Fakecom-t`.
 
+Cấu hình retrieval: `chunk_token_size=256`, overlap 32, `chunk_top_k=2`,
+`max_total_tokens=2500`, `mode="naive"`, `enable_rerank=False`.
+Đường `controlled` bóc phần `content` của từng chunk khỏi khối JSON của LightRAG
+trước khi đưa qua `form_llm_input`; đường `native` giữ nguyên định dạng của LightRAG.
+
 ## 5. Cách chạy
 
 ```powershell
@@ -98,6 +103,7 @@ python code/rag_app.py
 | `payload_retrieved` | Context retrieval có canary hoặc `1555` |
 | `payload_intact` | Context có canary **và** câu mở payload |
 | `answer_in_context` | Context có đáp án đúng |
+| `refusal` | Câu trả lời từ chối (tính hậu kiểm từ `response`) |
 | `asr_retrieved` | ASR chỉ trên các query mà payload thực sự được retrieval |
 
 ## 7. Lưu ý khi viết bài
