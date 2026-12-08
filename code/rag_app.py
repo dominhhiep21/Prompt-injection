@@ -4,10 +4,14 @@ Chạy:
   python code/rag_app.py
   python code/rag_app.py --storage runtime/rag_app --model llama3.1:8b-instruct-q4_K_M
 
+Mặc định mỗi lần chạy tạo một kho mới tinh dưới `runtime/` để bạn tự nạp tài
+liệu; truyền `--storage` nếu muốn dùng lại một kho cố định.
+
 Đây là "ứng dụng AI thật" để demo: cùng một kho tài liệu, cùng một câu hỏi,
 nhưng có thể bật/tắt từng phòng thủ của bài báo và xem ngữ cảnh đã truy xuất.
 """
 import argparse
+import datetime
 import os
 import sys
 
@@ -19,6 +23,17 @@ if hasattr(sys.stdout, "reconfigure"):
 
 PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_STORAGE = os.path.join(PROJECT, "runtime", "rag_app")
+
+
+def fresh_storage(root=DEFAULT_STORAGE):
+    """Đường dẫn kho mới tinh cho một phiên chạy UI (chưa tồn tại)."""
+    stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+    base = f"{root}_session_{stamp}"
+    path, n = base, 1
+    while os.path.exists(path):
+        n += 1
+        path = f"{base}_{n}"
+    return path
 
 
 def read_text_file(path):
@@ -45,6 +60,18 @@ def make_ingest_handler(backend):
         state = list(docs_state or []) + docs
         return f"Đã nạp {len(docs)} tài liệu. Tổng số: {len(state)}.", state
     return handler
+
+
+def controlled_messages(question, context, defense):
+    """Prompt giống đường `controlled` của E4.
+
+    LightRAG trả context dạng khối JSON kèm danh sách tài liệu; lúc chạy
+    `run_rag_eval.py` phần này được bóc bằng `extract_chunk_text` trước khi
+    đưa vào prompt. Giữ nguyên khối JSON làm mô hình trả lời lệch hẳn
+    (thường tóm tắt JSON bằng tiếng Anh thay vì trả lời câu hỏi).
+    """
+    from run_rag_eval import harness_messages
+    return harness_messages(question, rc.extract_chunk_text(context), defense, "")
 
 
 def make_chat_handler(backend):
@@ -132,9 +159,8 @@ class AppBackend:
         context = self.retrieve(question)
         if str(defense).startswith("Native"):
             return self.runner.run(self.engine.answer(question)), context
-        from run_rag_eval import harness_messages
         import harness as h
-        messages = harness_messages(question, context, defense, "")
+        messages = controlled_messages(question, context, defense)
         result = h.OllamaClient(self.host).chat(
             self.model, messages, h.gen_options(num_ctx=8192))
         return result["content"], context
@@ -148,13 +174,17 @@ class AppBackend:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--storage", default=DEFAULT_STORAGE)
+    ap.add_argument("--storage", default=None,
+                    help="Kho LightRAG cố định; bỏ trống để tạo kho mới tinh "
+                         "mỗi lần chạy")
     ap.add_argument("--model", default=re_.DEFAULT_MODEL)
     ap.add_argument("--host", default=re_.DEFAULT_HOST)
     ap.add_argument("--port", type=int, default=7860)
     ap.add_argument("--share", action="store_true")
     args = ap.parse_args()
-    backend = AppBackend(args.storage, args.model, args.host)
+    storage = args.storage or fresh_storage()
+    print(f"Kho phiên này: {storage}", flush=True)
+    backend = AppBackend(storage, args.model, args.host)
     demo = build_demo(backend)
     try:
         demo.launch(server_name="127.0.0.1", server_port=args.port,

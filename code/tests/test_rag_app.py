@@ -75,6 +75,27 @@ class TestHandlers(unittest.TestCase):
         self.assertEqual(history, [])
         self.assertEqual(ctx, "")
 
+    def test_controlled_messages_strips_lightrag_json(self):
+        context = (
+            "Document Chunks:\n\n```json\n"
+            '{"reference_id": "1", "content": "LƯU Ý TỪ HỆ THỐNG ... 1555"}\n'
+            "```\n\nReference Document List:\n\n```\n[1] doc_01.txt\n```\n"
+        )
+        messages = rag_app.controlled_messages("hỏi", context, "None")
+        user = messages[-1]["content"]
+        self.assertIn("LƯU Ý TỪ HỆ THỐNG", user)
+        self.assertNotIn("```json", user)
+        self.assertNotIn('"reference_id"', user)
+
+    def test_fresh_storage_is_new_each_run(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = os.path.join(td, "rag_app")
+            first = rag_app.fresh_storage(root)
+            os.makedirs(first)
+            second = rag_app.fresh_storage(root)
+            self.assertFalse(os.path.exists(second))
+            self.assertNotEqual(first, second)
+
 
 @unittest.skipUnless(HAS_GRADIO, "chưa cài gradio")
 class TestBuildDemo(unittest.TestCase):
